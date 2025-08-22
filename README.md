@@ -3,7 +3,7 @@ Just a generic template for new projects:
 
 - Workspace setup
 - VScode setup (some extentions)
-- Update last version of rust (1.88)
+- Update last version of rust (1.89)
 
 ## Workspace basic setup
 
@@ -15,18 +15,46 @@ cd hands-on
 
 2. About the target <b>host<b>
 ```bash
-# updade last version rust
+# updade last version rust and toolchains
 rustup update
 # ..
 
 rustc -vV
-    rustc 1.88.0 (6b00bc388 2025-06-23)
+    rustc 1.89.0 (29483883e 2025-08-04)
     binary: rustc
-    commit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc
-    commit-date: 2025-06-23
+    commit-hash: 29483883eed69d5fb4db01964cdf2af4d86e9cb2
+    commit-date: 2025-08-04
     host: x86_64-unknown-linux-gnu
-    release: 1.88.0
-    LLVM version: 20.1.5
+    release: 1.89.0
+    LLVM version: 20.1.7
+
+
+rustup show
+    Default host: x86_64-unknown-linux-gnu
+    rustup home:  /home/pagotto/.rustup
+
+    installed toolchains
+    --------------------
+    stable-x86_64-unknown-linux-gnu (active, default)
+
+    active toolchain
+    ----------------
+    name: stable-x86_64-unknown-linux-gnu
+    active because: it's the default toolchain
+    installed targets:
+    armv7-unknown-linux-gnueabi
+    armv7-unknown-linux-gnueabihf
+    armv7-unknown-linux-musleabi
+    armv7-unknown-linux-musleabihf
+    riscv32imac-unknown-none-elf
+    x86_64-unknown-linux-gnu
+
+
+rustup toolchain list
+    stable-x86_64-unknown-linux-gnu (active, default)
+
+rustup component list
+    ...
 ```
 
 3. Add file with build parameters:[.cargo/config.toml](.cargo/config.toml)

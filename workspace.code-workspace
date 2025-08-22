@@ -122,7 +122,7 @@
 		],
 		"rust-analyzer.checkOnSave": true,
 		"rust-analyzer.diagnostics.enable": true,
-		"rust-analyzer.check.command": "check",
+		"rust-analyzer.check.command": "clippy",
 		"[toml]": {
 			"editor.wordWrap": "wordWrapColumn",
 			"editor.wordWrapColumn": 80
