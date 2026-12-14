@@ -20,13 +20,14 @@ rustup update
 # ..
 
 rustc -vV
-    rustc 1.89.0 (29483883e 2025-08-04)
+    rustc 1.100.1 (20ddd0171 2026-11-25)
     binary: rustc
-    commit-hash: 29483883eed69d5fb4db01964cdf2af4d86e9cb2
-    commit-date: 2025-08-04
+    commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+    commit-date: 2026-11-25
     host: x86_64-unknown-linux-gnu
-    release: 1.89.0
-    LLVM version: 20.1.7
+    release: 1.100.1
+    LLVM version: 23.1.5
+
 
 
 rustup show
@@ -42,12 +43,8 @@ rustup show
     name: stable-x86_64-unknown-linux-gnu
     active because: it's the default toolchain
     installed targets:
-    armv7-unknown-linux-gnueabi
-    armv7-unknown-linux-gnueabihf
-    armv7-unknown-linux-musleabi
-    armv7-unknown-linux-musleabihf
-    riscv32imac-unknown-none-elf
     x86_64-unknown-linux-gnu
+
 
 
 rustup toolchain list
@@ -89,8 +86,11 @@ documentation = "https://github.com/EduardoPagotto/template-rust"
 
 5. Add file gitignore:[.gitignore](.gitignore)
 ```
-target/
 debug/
+target/
+release/
+.vscode/
+*.o
 Cargo.lock
 **/*.rs.bk
 *.pdb
@@ -170,19 +170,20 @@ cargo build
 Extentions used in vscode with rust (rustc 1.88.0 (6b00bc388 2025-06-23))
 ```bash
 # List
-#code --list-extensions --profile Rust_X86
+#code --list-extensions --profile Rust2026
 
 # Install
 #code --profile "Your Profile Name" --install-extension "extension.id"
 
-code --profile "Rust_X86" --install-extension "daylerees.rainglow"
-code --profile "Rust_X86" --install-extension "dustypomerleau.rust-syntax"
-code --profile "Rust_X86" --install-extension "fill-labs.dependi"
-code --profile "Rust_X86" --install-extension "gruntfuggly.todo-tree"
-code --profile "Rust_X86" --install-extension "llvm-vs-code-extensions.lldb-dap"
-code --profile "Rust_X86" --install-extension "pkief.material-icon-theme"
-code --profile "Rust_X86" --install-extension "rust-lang.rust-analyzer"
-code --profile "Rust_X86" --install-extension "tamasfe.even-better-toml"
-code --profile "Rust_X86" --install-extension "usernamehw.errorlens"
-code --profile "Rust_X86" --install-extension "vadimcn.vscode-lldb"
+code --profile "Rust2026" --install-extension "aaron-bond.better-comments"
+code --profile "Rust2026" --install-extension "barbosshack.crates-io"
+code --profile "Rust2026" --install-extension "dracula-theme.theme-dracula"
+code --profile "Rust2026" --install-extension "gruntfuggly.todo-tree"
+code --profile "Rust2026" --install-extension "janisdd.vscode-edit-csv"
+code --profile "Rust2026" --install-extension "pkief.material-icon-theme"
+code --profile "Rust2026" --install-extension "rust-lang.rust-analyzer"
+code --profile "Rust2026" --install-extension "tamasfe.even-better-toml"
+code --profile "Rust2026" --install-extension "usernamehw.errorlens"
+code --profile "Rust2026" --install-extension "vadimcn.vscode-lldb"
+code --profile "Rust2026" --install-extension "yzhang.markdown-all-in-one"
 ```

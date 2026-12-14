@@ -20,7 +20,7 @@
 		"editor.cursorBlinking": "blink",
 		"editor.cursorSmoothCaretAnimation": "on",
 		"editor.cursorStyle": "line",
-		"editor.hover.enabled": false, // hover manual crt+k, crt+i
+		"editor.hover.enabled": "off", // hover manual crt+k, crt+i
 		"editor.occurrencesHighlight": "off", // off disable highligh
 		"editor.selectionHighlight": false, // True show similar selectec
 		"editor.suggestOnTriggerCharacters": false,
@@ -45,6 +45,9 @@
 		"editor.fontLigatures": true,
 		"editor.letterSpacing": 0.8,
 		"editor.lineHeight": 1.5,
+		// Editor settings
+		"editor.renderWhitespace": "trailing",
+		"editor.suggestSelection": "first",
 		// misc
 		"editor.rulers": [
 			120
@@ -107,6 +110,55 @@
 				"textDecoration": ";box-shadow:0 0 5px 3px #2faf6470;border-radius:0.25em"
 			}
 		},
+		// BetterComments
+		"better-comments.tags": [
+			{
+				"tag": "XXX",
+				"color": "#F8C471"
+			},
+			{
+				"tag": "WARN",
+				"color": "#FF6961"
+			},
+			{
+				"tag": "NOTE",
+				"color": "#3498DB"
+			},
+			{
+				"tag": "TODO",
+				"color": "#77C3EC"
+			}
+		],
+		// Markdown
+		"markdown.validate.enabled": true,
+		"[markdown]": {
+			"files.trimTrailingWhitespace": false,
+			"editor.formatOnSave": false,
+			"editor.defaultFormatter": "yzhang.markdown-all-in-one",
+			"editor.wordWrap": "wordWrapColumn",
+			"editor.wordWrapColumn": 80
+		},
+		// TODO_TREE
+		"todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
+		"todo-tree.highlights.defaultHighlight": {
+			"icon": "alert",
+			"type": "text",
+			"foreground": "#ff0000",
+			"background": "#ffffff",
+			"opacity": 50,
+			"iconColour": "#0000ff"
+		},
+		"todo-tree.highlights.customHighlight": {
+			"TODO": {
+				"icon": "check",
+				"type": "line"
+			},
+			"FIXME": {
+				"foreground": "#000000",
+				"iconColour": "#eeff00",
+				"gutterIcon": true
+			}
+		},
 		// LLDB
 		"lldb.showDisassembly": "auto",
 		"lldb.dereferencePointers": true,
@@ -150,6 +202,43 @@
 				},
 				"args": [],
 				"cwd": "${workspaceFolder}"
+			},
+			{
+				"type": "lldb",
+				"request": "launch",
+				"name": "Debug executable",
+				"cargo": {
+					"args": [
+						"build",
+						"--bin=${fileDirname}",
+						"--package=${fileDirname}"
+					],
+					"filter": {
+						"name": "${fileDirname}",
+						"kind": "bin"
+					}
+				},
+				"args": [],
+				"cwd": "${fileDirname}"
+			},
+			{
+				"type": "lldb",
+				"request": "launch",
+				"name": "Debug unit tests in executable",
+				"cargo": {
+					"args": [
+						"test",
+						"--no-run",
+						"--bin=${fileDirname}",
+						"--package=${fileDirname}"
+					],
+					"filter": {
+						"name": "${fileDirname}",
+						"kind": "bin"
+					}
+				},
+				"args": [],
+				"cwd": "${fileDirname}"
 			}
 		],
 		"compounds": []
