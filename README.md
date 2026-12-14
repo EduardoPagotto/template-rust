@@ -3,7 +3,7 @@ Just a generic template for new projects:
 
 - Workspace setup
 - VScode setup (some extentions)
-- Update last version of rust (1.89)
+- Update last version of rust (1.100.1)
 
 ## Workspace basic setup
 
@@ -28,8 +28,6 @@ rustc -vV
     release: 1.100.1
     LLVM version: 23.1.5
 
-
-
 rustup show
     Default host: x86_64-unknown-linux-gnu
     rustup home:  /home/pagotto/.rustup
@@ -44,8 +42,6 @@ rustup show
     active because: it's the default toolchain
     installed targets:
     x86_64-unknown-linux-gnu
-
-
 
 rustup toolchain list
     stable-x86_64-unknown-linux-gnu (active, default)
