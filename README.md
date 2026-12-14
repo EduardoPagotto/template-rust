@@ -163,7 +163,6 @@ cargo build
 ```
 
 ## VSCode
-Extentions used in vscode with rust (rustc 1.88.0 (6b00bc388 2025-06-23))
 ```bash
 # List
 #code --list-extensions --profile Rust2026
